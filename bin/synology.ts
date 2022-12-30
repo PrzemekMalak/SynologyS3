@@ -5,8 +5,11 @@ import { SynologyStack } from '../lib/synology-stack';
 
 const app = new cdk.App();
 new SynologyStack(app, 'SynologyDS213Stack', {
-
+  userName: 'synology_backup',
   env: { region: 'eu-west-1' },
+});
 
-  /* For more information, see https://docs.aws.amazon.com/cdk/latest/guide/environments.html */
+new SynologyStack(app, 'SynologyDS213Stack-2', {
+  userName: 'synology_backup-ds220plus',
+  env: { region: 'eu-west-1' },
 });

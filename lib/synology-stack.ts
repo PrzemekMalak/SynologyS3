@@ -5,14 +5,18 @@ import {AccessKey, Effect, Policy, PolicyDocument, PolicyStatement, User} from '
 import {BlockPublicAccess, Bucket, BucketEncryption} from 'aws-cdk-lib/aws-s3'
 
 
+export interface SynologyStackProps extends StackProps {
+    userName: string
+}
+
 export class SynologyStack extends Stack {
-    constructor(scope: Construct, id: string, props?: StackProps) {
+    constructor(scope: Construct, id: string, props: SynologyStackProps) {
         super(scope, id, props);
 
         const synologyUser = new User(this,
             'SynologyBackupUser',
             {
-                userName: 'synology_backup'
+                userName: props.userName
             });
 
         const synologyUserAccessKey = new AccessKey(this,
